@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Triagem 1BMG · Painel interno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#142544;--blue:#3157F7;--purple:#8140FA;--lime:#E2FC51;--bg:#EEF1F5;--ink:#142544;--mute:#5B6782;--line:#DFE4EC;--red:#D93A2B;--redbg:#FDECE8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.top{background:linear-gradient(115deg,#142544 0%,#3B2A9F 60%,#8140FA 100%);color:#F5F5F4;padding:22px 24px 26px}
+.top .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.brand{display:inline-block;background:var(--lime);color:var(--navy);font-weight:900;padding:4px 10px;border-radius:8px;letter-spacing:-.02em;margin-bottom:10px}
+h1{margin:0;font-size:34px;line-height:1.05;font-weight:900;letter-spacing:-.03em}
+.top p{margin:6px 0 0;color:rgba(245,245,244,.8)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:10px 18px;font-weight:700;min-height:44px}
+.btn.l{background:var(--lime);color:var(--navy)}
+.btn.g{background:rgba(245,245,244,.14);color:#fff;border:1px solid rgba(245,245,244,.3)}
+.btn.o{background:#fff;color:var(--navy);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="in">
+  <div>
+    <span class="brand">1BMG</span>
+    <h1>Triagem de canais internacionais</h1>
+    <p>Cada inscrição chega com nota, faixa e o motivo. Uso interno.</p>
+  </div>
+  <div class="acts">
+    <label class="btn g" for="file" style="display:inline-flex;align-items:center">Importar JSON ou CSV</label>
+    <input type="file" id="file" accept=".json,.csv" hidden>
+    <button class="btn g" id="toggleRules">Réguas</button>
+    <a class="btn l" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center">Abrir o formulário</a>
+  </div>
+</div></header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:#fff;border-radius:14px;padding:14px 16px;border:1px solid var(--line);text-align:left;color:var(--ink)}
+.kpi.on{border:2px solid var(--navy)}
+.kpi b{display:block;font-size:30px;font-weight:900;line-height:1.1}
+.kpi span{color:var(--mute);font-size:13px}
+.kA b{color:#4a5d00}.kA{background:var(--lime);border-color:var(--lime)}
+.kB b{color:var(--blue)}.kC b{color:var(--purple)}.kR b{color:var(--red)}
+.rules{background:#fff;border-radius:16px;border:1px solid var(--line);padding:18px;margin-bottom:16px}
+.rules h2{margin:0 0 4px;font-size:18px}
+.rules .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(max-width:760px){.rules .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rules label{font-size:13px;color:var(--mute);display:block}
+.rules input{width:100%;margin-top:4px;border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;font-size:16px;color:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.list{background:#fff;border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;background:#fff;width:100%;border-left:0;border-right:0;border-top:0;text-align:left;color:var(--ink)}
+.row:hover{background:#F7F9FC}
+.row.sel{background:#EEF2FF}
+.tag{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:18px}
+.tA{background:var(--lime);color:var(--navy)}.tB{background:#E6ECFE;color:var(--blue)}.tC{background:#F1E9FF;color:var(--purple)}.tR{background:var(--redbg);color:var(--red)}
+.row .n{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .m{display:block;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .v{text-align:right;font-weight:700}
+.row .v small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+.detail{background:#fff;border-radius:16px;border:1px solid var(--line);padding:20px;position:sticky;top:12px}
+@media(max-width:900px){.detail{position:static}}
+.detail h2{margin:0;font-size:24px;line-height:1.15;font-weight:900;letter-spacing:-.02em}
+.detail .sub{color:var(--mute);margin:4px 0 14px;font-size:14px;overflow-wrap:anywhere}
+.verdict{border-radius:14px;padding:14px 16px;display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.verdict .big{font-size:40px;font-weight:900;line-height:1}
+.verdict p{margin:0;font-size:14px}
+.vA{background:var(--lime)}.vB{background:#E6ECFE}.vC{background:#F1E9FF}.vR{background:var(--redbg)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.nums div{background:var(--bg);border-radius:10px;padding:10px}
+.nums b{display:block;font-size:18px}
+.nums span{font-size:12px;color:var(--mute)}
+h3{font-size:14px;margin:16px 0 8px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:13px;margin-bottom:6px}
+.bar i{display:block;height:8px;border-radius:8px;background:var(--line);position:relative;overflow:hidden}
+.bar i em{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:8px}
+ul.x{margin:0;padding:0;list-style:none}
+ul.x li{padding:7px 10px;border-radius:8px;margin-bottom:5px;font-size:14px}
+.cut li{background:var(--redbg);color:#8d2015}
+.warn li{background:#FFF7D6;color:#6b5300}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;font-size:13px}
+.facts div{padding:4px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.facts span{color:var(--mute);display:block;font-size:12px}
+.status{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.status button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;min-height:40px;color:var(--ink)}
+.status button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ex{font-size:12px;color:var(--mute);margin:8px 0 0}
+.check li{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:14px}
+</style>
+
+<main>
+  <section class="rules" id="rules" hidden>
+    <h2>Réguas do filtro</h2>
+    <p class="ex">Mudanças valem na hora para todas as inscrições da fila.</p>
+    <div class="g" id="rulesGrid"></div>
+  </section>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="layout">
+    <div>
+      <div class="list" id="list"></div>
+      <p class="ex" id="exNote">As inscrições marcadas como "exemplo" são fictícias, só para mostrar como a fila funciona.</p>
+    </div>
+    <aside class="detail" id="detail"><div class="empty">Escolha uma inscrição para ver a análise.</div></aside>
+  </div>
+</main>
+
+<script src="filtro.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const usd = n => "US$ " + Math.round(n).toLocaleString("pt-BR");
+  const k = n => Number(n || 0) >= 1e6 ? (n / 1e6).toFixed(1).replace(".", ",") + " mi" : Number(n || 0) >= 1e3 ? Math.round(n / 1e3) + " mil" : String(n || 0);
+  const store = { get(key, d) { try { return JSON.parse(localStorage.getItem(key)) ?? d } catch (e) { return d } }, set(key, v) { try { localStorage.setItem(key, JSON.stringify(v)) } catch (e) {} } };
+
+  const EXEMPLOS = [
+    { id: "ex1", exemplo: true, fullName: "Lotus Beats Records", email: "contact@lotusbeats.example", country: "India", channelUrl: "https://youtube.com/@lotusbeats", niche: "Music", language: "Instrumental", channelAgeYears: 5, format: "long", monetized: "yes", activeStrikes: "no", demonetizedBefore: "no", otherMcn: "no", channelsOperated: 4, sameFormatChannels: 1, subscribers: 820000, views30d: 3100000, rpmUsd: 2.8, topAudienceCountry: "United States", uploads6m: 30, daysSinceLastUpload: 3, shareStudio: "yes", contentType: "music_own", musicRights: "yes", distributedOnDsp: "yes", videoCall: "yes", whoCreates: "Selo com 6 produtores", submittedAt: "2026-12-16T10:00:00Z" },
+    { id: "ex2", exemplo: true, fullName: "Minh Tran", email: "minh@relaxzone.example", country: "Vietnam", channelUrl: "https://youtube.com/@relaxzone24", niche: "Music", language: "Instrumental", channelAgeYears: 0.5, format: "long", monetized: "yes", activeStrikes: "no", demonetizedBefore: "yes", otherMcn: "no", channelsOperated: 28, sameFormatChannels: 25, subscribers: 210000, views30d: 1900000, rpmUsd: "", topAudienceCountry: "United States", uploads6m: 180, daysSinceLastUpload: 1, shareStudio: "yes", contentType: "music_ai", musicRights: "no", distributedOnDsp: "no", videoCall: "no", whoCreates: "Me", submittedAt: "2026-12-17T08:30:00Z" },
+    { id: "ex3", exemplo: true, fullName: "Ana Ortega", email: "ana@cocinaana.example", country: "Mexico", channelUrl: "https://youtube.com/@cocinaconana", niche: "Food", language: "Spanish", channelAgeYears: 3, format: "mixed", monetized: "yes", activeStrikes: "no", demonetizedBefore: "no", otherMcn: "no", channelsOperated: 1, sameFormatChannels: 1, subscribers: 95000, views30d: 380000, rpmUsd: 1.9, topAudienceCountry: "Mexico", uploads6m: 22, daysSinceLastUpload: 6, shareStudio: "yes", contentType: "original", videoCall: "yes", whoCreates: "Eu e um editor", submittedAt: "2026-12-17T14:10:00Z" },
+    { id: "ex4", exemplo: true, fullName: "Bilal Khan", email: "bilal@quickfacts.example", country: "Pakistan", channelUrl: "https://youtube.com/@quickfactsdaily", niche: "Education", language: "Urdu", channelAgeYears: 1, format: "shorts", monetized: "yes", activeStrikes: "no", demonetizedBefore: "no", otherMcn: "no", channelsOperated: 2, sameFormatChannels: 1, subscribers: 340000, views30d: 9500000, rpmUsd: "", topAudienceCountry: "Pakistan", uploads6m: 160, daysSinceLastUpload: 0, shareStudio: "yes", contentType: "original", videoCall: "yes", whoCreates: "Me", submittedAt: "2026-12-18T09:00:00Z" },
+    { id: "ex5", exemplo: true, fullName: "Ravi Sharma", email: "ravi@bhaktisur.example", country: "India", channelUrl: "https://youtube.com/@bhaktisur", niche: "Music", language: "Hindi", channelAgeYears: 7, format: "long", monetized: "yes", activeStrikes: "no", demonetizedBefore: "no", otherMcn: "no", channelsOperated: 2, sameFormatChannels: 1, subscribers: 160000, views30d: 180000, rpmUsd: 0.9, topAudienceCountry: "India", uploads6m: 14, daysSinceLastUpload: 9, shareStudio: "yes", contentType: "music_licensed", musicRights: "yes", distributedOnDsp: "yes", videoCall: "yes", whoCreates: "Família de músicos", submittedAt: "2026-12-18T11:20:00Z" },
+  ];
+
+  const LABEL_REGUAS = [
+    ["minViews30d", "Mínimo de views em 30 dias", 1],
+    ["share", "% da 1BMG", 100],
+    ["minReceita", "Receita mínima para a 1BMG (US$/mês)", 1],
+    ["receitaFaixaA", "Receita para faixa A (US$/mês)", 1],
+    ["maxDiasSemPostar", "Máximo de dias sem postar", 1],
+    ["maxCanaisIguais", "Máximo de canais iguais", 1],
+    ["notaMinA", "Nota mínima faixa A", 1],
+    ["notaMinB", "Nota mínima faixa B", 1],
+  ];
+  let reguas = Object.assign({}, REGUAS_PADRAO, store.get("1bmg_reguas", {}));
+  let importadas = store.get("1bmg_importadas", []);
+  let status = store.get("1bmg_status", {});
+  let filtro = "todas", sel = null;
+
+  $("rulesGrid").innerHTML = LABEL_REGUAS.map(([key, lab, mul]) =>
+    `<label>${lab}<input type="number" id="r_${key}" data-k="${key}" data-m="${mul}" value="${reguas[key] * mul}" inputmode="decimal"></label>`).join("");
+  $("rulesGrid").addEventListener("input", e => {
+    const el = e.target; if (!el.dataset.k) return;
+    const v = Number(el.value); if (!Number.isFinite(v)) return;
+    reguas[el.dataset.k] = v / Number(el.dataset.m);
+    store.set("1bmg_reguas", reguas); render();
+  });
+  $("toggleRules").addEventListener("click", () => $("rules").hidden = !$("rules").hidden);
+
+  function todas() {
+    const demo = store.get("1bmg_demo_apps", []);
+    return [...demo, ...importadas, ...EXEMPLOS].map(a => ({ a, r: avaliar(a, reguas) }));
+  }
+  const ordem = { A: 0, B: 1, C: 2, Recusa: 3 };
+
+  function render() {
+    const itens = todas().sort((x, y) => ordem[x.r.faixa] - ordem[y.r.faixa] || y.r.receitaMes - x.r.receitaMes);
+    const cont = f => itens.filter(i => i.r.faixa === f).length;
+    const kp = [["todas", itens.length, "Inscrições", ""], ["A", cont("A"), "Faixa A · ligar em 24h", "kA"], ["B", cont("B"), "Faixa B · onboarding", "kB"], ["C", cont("C"), "Faixa C · volta em 90 dias", "kC"], ["Recusa", cont("Recusa"), "Recusadas", "kR"]];
+    $("kpis").innerHTML = kp.map(([f, n, l, c]) => `<button class="kpi ${c} ${filtro === f ? "on" : ""}" data-f="${f}"><b>${n}</b><span>${l}</span></button>`).join("");
+    if (!sel && itens.length) sel = itens[0].a.id;
+    const vis = itens.filter(i => filtro === "todas" || i.r.faixa === filtro);
+    $("list").innerHTML = vis.length ? vis.map(({ a, r }) => {
+      const t = r.faixa === "Recusa" ? "R" : r.faixa;
+      const st = status[a.id] ? " · " + status[a.id] : "";
+      return `<button class="row ${sel === a.id ? "sel" : ""}" data-id="${esc(a.id)}">
+        <span class="tag t${t}">${r.faixa === "Recusa" ? "×" : r.faixa}</span>
+        <span><span class="n">${esc(a.fullName)}${a.exemplo ? ' <small style="color:var(--mute);font-weight:400">· exemplo</small>' : ""}</span>
+        <span class="m">${esc(a.country)} · ${esc(a.niche)} · ${k(a.views30d)} views/30d${esc(st)}</span></span>
+        <span class="v">${usd(r.receitaMes)}<small>nota ${r.nota}</small></span></button>`;
+    }).join("") : `<div class="empty">Nenhuma inscrição nesta faixa.</div>`;
+    const atual = itens.find(i => i.a.id === sel);
+    if (atual) detalhe(atual); else if (!sel) $("detail").innerHTML = `<div class="empty">Escolha uma inscrição para ver a análise.</div>`;
+  }
+
+  const TEXTO = { A: "Receita alta e operador sólido. Alguém do comercial liga em até 24 horas.", B: "Passou em tudo, receita média. Segue para o onboarding padrão.", C: "Ainda pequeno ou inconstante. Recusa educada, pode tentar de novo em 90 dias.", Recusa: "Caiu em um corte automático." };
+  const TIPO = { original: "Vídeos originais", music_own: "Música própria", music_licensed: "Música licenciada", music_ai: "Música de IA", compilation: "Compilação", reupload: "Reupload" };
+  const SIMNAO = v => v === "yes" ? "Sim" : v === "no" ? "Não" : "—";
+
+  function detalhe({ a, r }) {
+    const t = r.faixa === "Recusa" ? "R" : r.faixa;
+    const texto = r.faixa === "Recusa" ? (r.definitiva ? "Recusa definitiva: sem nova chance." : "Caiu em um corte automático. Pode tentar de novo quando resolver.") : TEXTO[r.faixa];
+    const passos = r.faixa === "Recusa" ? [] : ["Pedir prints do Studio dos últimos 90 dias", "Pedir um código nosso na descrição do canal por 24h", "Fazer a chamada de 15 minutos com câmera"].concat(String(a.contentType || "").startsWith("music") ? ["Pedir contratos ou registros do catálogo"] : []);
+    $("detail").innerHTML = `
+      <h2>${esc(a.fullName)}</h2>
+      <p class="sub">${esc(a.email)} · ${esc(a.country)}<br><a href="${/^https:\/\//.test(a.channelUrl) ? esc(a.channelUrl) : "#"}" target="_blank" rel="noopener">${esc(a.channelUrl)}</a></p>
+      <div class="verdict v${t}"><span class="big">${r.faixa === "Recusa" ? "×" : r.faixa}</span><p><b>${r.faixa === "Recusa" ? "Recusa" : "Faixa " + r.faixa} · nota ${r.nota}</b><br>${texto}</p></div>
+      <div class="nums">
+        <div><b>${usd(r.receitaMes)}</b><span>para a 1BMG por mês</span></div>
+        <div><b>${k(a.views30d)}</b><span>views em 30 dias</span></div>
+        <div><b>US$ ${r.rpm.toFixed(2).replace(".", ",")}</b><span>RPM ${r.rpmInformado ? "informado" : "estimado"}</span></div>
+      </div>
+      ${r.cortes.length ? `<h3>Cortes automáticos</h3><ul class="x cut">${r.cortes.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
+      ${r.alertas.length ? `<h3>Para olhar com calma</h3><ul class="x warn">${r.alertas.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
+      <h3>De onde vem a nota</h3>
+      ${r.pontos.map(([n, p, m]) => `<div class="bar"><span>${n}</span><i><em style="width:${p / m * 100}%"></em></i><b>${p}/${m}</b></div>`).join("")}
+      ${passos.length ? `<h3>Antes de assinar</h3><ul class="x check">${passos.map(p => `<li><input type="checkbox"> ${p}</li>`).join("")}</ul>` : ""}
+      <h3>Respostas</h3>
+      <div class="facts">
+        <div><span>Quem produz</span>${esc(a.whoCreates)}</div>
+        <div><span>Conteúdo</span>${esc(TIPO[a.contentType] || a.contentType)}</div>
+        <div><span>Inscritos</span>${k(a.subscribers)}</div>
+        <div><span>Audiência principal</span>${esc(a.topAudienceCountry)}</div>
+        <div><span>Canais que opera</span>${esc(a.channelsOperated)} (${esc(a.sameFormatChannels)} iguais)</div>
+        <div><span>Idade do canal</span>${esc(a.channelAgeYears)} anos</div>
+        <div><span>Vídeos em 6 meses</span>${esc(a.uploads6m)}</div>
+        <div><span>Último vídeo</span>há ${esc(a.daysSinceLastUpload)} dias</div>
+        <div><span>Direitos da música</span>${SIMNAO(a.musicRights)}</div>
+        <div><span>No Spotify/Apple</span>${SIMNAO(a.distributedOnDsp)}</div>
+        <div><span>Já desmonetizado</span>${SIMNAO(a.demonetizedBefore)}</div>
+        <div><span>Topa chamada</span>${SIMNAO(a.videoCall)}</div>
+      </div>
+      <div class="status" data-id="${esc(a.id)}">${["Em análise", "Aprovado", "Recusado"].map(s => `<button class="${status[a.id] === s ? "on" : ""}" data-s="${s}">${s}</button>`).join("")}</div>`;
+  }
+
+  $("kpis").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; filtro = b.dataset.f; render(); });
+  $("list").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (!b) return; sel = b.dataset.id; render(); });
+  $("detail").addEventListener("click", e => {
+    const b = e.target.closest("[data-s]"); if (!b) return;
+    const id = b.parentElement.dataset.id;
+    status[id] = status[id] === b.dataset.s ? undefined : b.dataset.s;
+    store.set("1bmg_status", status); render();
+  });
+
+  // Importar respostas exportadas do formulário (JSON) ou de uma planilha (CSV com os mesmos nomes de campo)
+  $("file").addEventListener("change", async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const txt = await f.text();
+    let novas = [];
+    try {
+      if (f.name.endsWith(".json")) { const j = JSON.parse(txt); novas = Array.isArray(j) ? j : [j]; }
+      else {
+        const linhas = txt.trim().split(/\r?\n/).map(l => l.match(/("([^"]|"")*"|[^,]*)(,|$)/g).map(c => c.replace(/,$/, "").replace(/^"|"$/g, "").replace(/""/g, '"')));
+        const cab = linhas.shift();
+        novas = linhas.map(l => Object.fromEntries(cab.map((c, i) => [c.trim(), l[i]])));
+      }
+      novas.forEach((n, i) => n.id = n.id || "imp_" + Date.now().toString(36) + i);
+      importadas = importadas.concat(novas); store.set("1bmg_importadas", importadas);
+      render();
+    } catch (err) { $("list").insertAdjacentHTML("afterbegin", `<div class="empty">Não consegui ler esse arquivo.</div>`); }
+    e.target.value = "";
+  });
+
+  render();
+}
+</script>
+</body>
+</html>
