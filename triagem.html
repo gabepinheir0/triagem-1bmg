@@ -17,6 +17,7 @@ button,input,select{font:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .top{background:linear-gradient(115deg,#142544 0%,#3B2A9F 60%,#8140FA 100%);color:#F5F5F4;padding:22px 24px 26px}
+@media(max-width:600px){.top{padding:18px 16px 20px}h1{font-size:28px}.acts .btn{padding:8px 14px;font-size:14px}}
 .top .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
 .brand{display:inline-block;background:var(--lime);color:var(--navy);font-weight:900;padding:4px 10px;border-radius:8px;letter-spacing:-.02em;margin-bottom:10px}
 h1{margin:0;font-size:34px;line-height:1.05;font-weight:900;letter-spacing:-.03em}
@@ -47,7 +48,7 @@ h1{margin:0;font-size:34px;line-height:1.05;font-weight:900;letter-spacing:-.03e
 <style>
 main{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
-@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.kpis{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 14px;padding:0 16px 4px}.kpi{flex:0 0 auto;min-width:128px;scroll-snap-align:start;padding:10px 14px}.kpi b{font-size:24px}}
 .kpi{background:#fff;border-radius:14px;padding:14px 16px;border:1px solid var(--line);text-align:left;color:var(--ink)}
 .kpi.on{border:2px solid var(--navy)}
 .kpi b{display:block;font-size:30px;font-weight:900;line-height:1.1}
@@ -74,7 +75,9 @@ main{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
 .row .v small{display:block;font-weight:400;color:var(--mute);font-size:12px}
 .empty{padding:28px;text-align:center;color:var(--mute)}
 .detail{background:#fff;border-radius:16px;border:1px solid var(--line);padding:20px;position:sticky;top:12px}
-@media(max-width:900px){.detail{position:static}}
+@media(max-width:900px){.detail{position:static;scroll-margin-top:12px}.backlist{display:inline-flex!important}}
+@media(max-width:600px){.detail{padding:16px}.nums b{font-size:15px}.nums div{padding:8px}.bar{grid-template-columns:120px minmax(0,1fr) 40px}.detail h2{font-size:21px}}
+.backlist{display:none;border:0;background:none;color:var(--blue);font-weight:700;padding:0 0 10px;min-height:32px}
 .detail h2{margin:0;font-size:24px;line-height:1.15;font-weight:900;letter-spacing:-.02em}
 .detail .sub{color:var(--mute);margin:4px 0 14px;font-size:14px;overflow-wrap:anywhere}
 .verdict{border-radius:14px;padding:14px 16px;display:flex;gap:14px;align-items:center;margin-bottom:14px}
@@ -198,6 +201,7 @@ ul.x li{padding:7px 10px;border-radius:8px;margin-bottom:5px;font-size:14px}
     const texto = r.faixa === "Recusa" ? (r.definitiva ? "Recusa definitiva: sem nova chance." : "Caiu em um corte automático. Pode tentar de novo quando resolver.") : TEXTO[r.faixa];
     const passos = r.faixa === "Recusa" ? [] : ["Pedir prints do Studio dos últimos 90 dias", "Pedir um código nosso na descrição do canal por 24h", "Fazer a chamada de 15 minutos com câmera"].concat(String(a.contentType || "").startsWith("music") ? ["Pedir contratos ou registros do catálogo"] : []);
     $("detail").innerHTML = `
+      <button class="backlist" data-back>↑ Voltar para a lista</button>
       <h2>${esc(a.fullName)}</h2>
       <p class="sub">${esc(a.email)} · ${esc(a.country)}<br><a href="${/^https:\/\//.test(a.channelUrl) ? esc(a.channelUrl) : "#"}" target="_blank" rel="noopener">${esc(a.channelUrl)}</a></p>
       <div class="verdict v${t}"><span class="big">${r.faixa === "Recusa" ? "×" : r.faixa}</span><p><b>${r.faixa === "Recusa" ? "Recusa" : "Faixa " + r.faixa} · nota ${r.nota}</b><br>${texto}</p></div>
@@ -230,8 +234,10 @@ ul.x li{padding:7px 10px;border-radius:8px;margin-bottom:5px;font-size:14px}
   }
 
   $("kpis").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; filtro = b.dataset.f; render(); });
-  $("list").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (!b) return; sel = b.dataset.id; render(); });
+  const mob = () => matchMedia("(max-width:900px)").matches;
+  $("list").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (!b) return; sel = b.dataset.id; render(); if (mob()) $("detail").scrollIntoView({ behavior: "smooth", block: "start" }); });
   $("detail").addEventListener("click", e => {
+    if (e.target.closest("[data-back]")) { $("list").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     const b = e.target.closest("[data-s]"); if (!b) return;
     const id = b.parentElement.dataset.id;
     status[id] = status[id] === b.dataset.s ? undefined : b.dataset.s;
